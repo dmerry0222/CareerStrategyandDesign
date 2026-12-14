@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Suffolk_Magazine_Editorial_Playbook.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 18px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h3 {
+	font-weight: normal;
+}
+
+h2 {
+	padding-top: 1em;
+	font-weight: 450;
+
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="a-future-by-design">A Future by Design</h1>
+<h2 id="an-editorial-playbook-for-suffolk-university-magazine">A Suffolk Magazine edition focused on our historic and renewed commitment to preparing students for the future of work</h2>
+<p><em>Proposal from Dave Merry | December 2026</em></p>
+<style>
+:root{--navy:#15284B;--gold:#E7AB2A;--rule:rgba(21,40,75,.14);--tint-02:rgba(21,40,75,.03)}
+nav.toc{border:1px solid var(--rule);border-left:3px solid var(--gold);background:var(--tint-02);padding:14px 24px;margin:20px 0 28px}
+h2[id]:not(#an-editorial-playbook-for-suffolk-university-magazine){border-top:1px solid var(--rule);padding-top:20px;margin-top:20px}
+.title-box{border:1px solid var(--rule);border-left:3px solid #41B6E6;background:rgba(65,182,230,.10);padding:14px 24px;margin:20px 0 28px}
+.title-box>:last-child{margin-bottom:0}
+nav.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+nav.toc li{padding:4px 0;break-inside:avoid}
+nav.toc a{color:var(--navy);font-weight:600}
+nav.toc a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (max-width:760px){nav.toc ol{columns:1}}
+p{margin:0 0 8px}
+.briefs p{margin-bottom:6px}
+.briefs h3{margin-bottom:4px;text-decoration:underline}
+.playbook h3{margin-bottom:4px}
+.playbook ul,.playbook ol{margin-top:0}
+.tight{margin-bottom:4px}
+.loose{margin-bottom:20px}
+.briefs p.tight{margin-bottom:4px}
+.briefs p.loose{margin-bottom:20px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<nav class="toc" aria-label="Table of contents">
+<ol>
+<li><a href="#1-the-editorial-opportunity">1. The editorial opportunity</a></li>
+<li><a href="#2-proposed-issue-at-a-glance">2. Proposed issue at a glance</a></li>
+<li><a href="#3-feature-story-briefs">3. Feature story briefs</a></li>
+<li><a href="#4-alternate-or-additional-feature-stories">4. Alternate or additional feature stories</a></li>
+<li><a href="#5-existing-magazine-departments">5. Existing magazine departments</a></li>
+<li><a href="#6-short-form-and-visual-editorial-elements">6. Short-form and visual editorial elements</a></li>
+<li><a href="#7-reporting-and-production-playbook">7. Reporting and production playbook</a></li>
+<li><a href="#8-institutional-value-beyond-the-magazine">8. Institutional value beyond the magazine</a></li>
+<li><a href="#9-publication-timing">9. Publication timing</a></li>
+
+</ol>
+</nav>
+<h2 id="1-the-editorial-opportunity">1. The editorial opportunity</h2>
+<p>For generations, Suffolk has changed the trajectory of people's lives by connecting education to opportunity. Now, through the approval of Career Strategy and Design within the new shared general education curriculum, Suffolk is making that connection an intentional part of every undergraduate education.</p>
+<p>This proposed magazine package explores how careers are built, how Boston becomes an extended classroom, how faculty connect intellectual and professional development, and how alumni and employers can help expand access to opportunity. Career Strategy and Design provides the editorial spine, but the issue is about the future of a Suffolk education, not simply a new curricular requirement or the Career Center.</p>
+<p>The recent healthcare-themed package provides a useful editorial precedent: a shared subject explored through institutional innovation, alumni, students, faculty and community impact. This proposal follows that approach while preserving the magazine's regular departments and editorial independence.</p>
+<div class="title-box">
+<h3 id="working-cover-line" style="margin-top: 0; margin-bottom: 8px;">Working title:</h3>
+<h2 style="margin: 0 0 4px; padding: 0;"><strong>A Future by Design</strong></h2>
+<p style="margin: 0 0 8px;"><em>How Suffolk is preparing students for a lifetime of opportunity.</em></p>
+<p style="margin-top: 10px;">Other possible titles: <em>The Making of a Career; Beyond the Degree; Careers Are Built; The Power of Experience; No Single Path.</em></p>
+</div>
+<h3 id="editorial-through-lines" style="margin-bottom: 4px;">Editorial through lines:</h3>
+<ul style="margin-top: 0px; margin-bottom: 4px;">
+<li style="margin-top: 0px; margin-bottom: 4px;"><strong>Institutional transformation:</strong> Career preparation and work-based learning become intentional components of undergraduate education.</li>
+<li><strong>Opportunity and social mobility:</strong> Access to professional knowledge, networks and experience should not depend on family connections or financial circumstances.</li>
+<li><strong>Strategy and design:</strong> Students learn to manage careers proactively while recognizing that professional lives evolve through exploration, experimentation and change.</li>
+<li><strong>Boston as classroom:</strong> Suffolk's location, relationships and alumni network offer distinctive opportunities to learn through work.</li>
+<li><strong>The value of education:</strong> Intellectual development, professional preparation, purpose and contribution reinforce one another.</li>
+</ul>
+<h2 id="2-proposed-issue-at-a-glance">2. Proposed issue at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Placement</th>
+<th>Working title</th>
+<th>Editorial function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cover feature</td>
+<td>A Future by Design</td>
+<td>Institutional transformation and the new curriculum</td>
+</tr>
+<tr>
+<td>Alumni feature</td>
+<td>The Careers Nobody Planned</td>
+<td>Nonlinear careers and lifelong design</td>
+</tr>
+<tr>
+<td>Photo feature</td>
+<td>One City, a Thousand Classrooms</td>
+<td>Boston and the breadth of work-based learning</td>
+</tr>
+<tr>
+<td>Human-interest feature</td>
+<td>Opportunity Should Not Be Optional</td>
+<td>Equity, access and social mobility</td>
+</tr>
+<tr>
+<td>Faculty feature</td>
+<td>Teaching for a Lifetime, Not a Job</td>
+<td>Intellectual and professional development</td>
+</tr>
+<tr>
+<td>President's letter</td>
+<td>A New Promise</td>
+<td>Mission and Suffolk Forward</td>
+</tr>
+<tr>
+<td>Mission Driven</td>
+<td>Opening Doors</td>
+<td>Alumni expanding opportunity for others</td>
+</tr>
+<tr>
+<td>Why We Give</td>
+<td>The Internship That Almost Didn't Happen</td>
+<td>Philanthropy and access</td>
+</tr>
+<tr>
+<td>10 Under 10</td>
+<td>Ten Graduates, Ten Different Paths</td>
+<td>Recent alumni perspectives</td>
+</tr>
+<tr>
+<td>Suffolk Snapshot</td>
+<td>Learning by Doing, Then and Now</td>
+<td>Historical continuity</td>
+</tr>
+<tr>
+<td>Noteworthy</td>
+<td>Experience in Action</td>
+<td>Short campus and partnership stories</td>
+</tr>
+<tr>
+<td>Alumni engagement</td>
+<td>The Next Generation Needs You</td>
+<td>Concrete ways to participate</td>
+</tr>
+</tbody>
+</table>
+<p>This is a suggested core package, not a proposed page-by-page mandate. Alternate features and shorter pieces below can be substituted according to available space, reporting opportunities and editorial judgment. Unrelated university and alumni news should remain part of the issue.</p>
+<div class="briefs">
+<h2 id="3-feature-story-briefs">3. Feature story briefs</h2>
+<h3 id="a-future-by-design">A Future by Design</h3>
+<p><em>Why Suffolk is reimagining the relationship between a college education and a career.</em></p>
+<p><strong>Story:</strong> Open with a student confronting a consequential career decision or discovering an unexpected opportunity. Expand to the national conversation about higher education, Suffolk Forward, the approval of the shared core and what Career Strategy and Design will mean for future students. Explain the curricular innovation in accessible language, including the distinction between proactive career strategy and iterative career design.</p>
+<p><strong>Reporting leads:</strong> Student or recent graduate; president and provost; faculty from both undergraduate colleges; career educators; employer or alumnus.</p>
+<p><strong>Visual treatment:</strong> Student-led cover portrait or environmental photography; a simple illustrated guide to the four curricular stages, including work-based learning.</p>
+<p><strong>Editorial purpose:</strong> Establish the institutional commitment without turning the cover feature into a policy announcement.</p>
+<h3 id="the-careers-nobody-planned">The Careers Nobody Planned</h3>
+<p><em>Five Suffolk alumni whose professional lives took them somewhere they never expected.</em></p>
+<p><strong>Story:</strong> Profile graduates whose careers involve pivots, unexpected opportunities, interdisciplinary connections or reinvention. An English graduate in technology or a business graduate leading a nonprofit could be useful archetypes, subject to finding real alumni whose stories fit. Include different career stages and definitions of success.</p>
+<p><strong>Reporting leads:</strong> Alumni across industries, majors and generations. Ask which decision, relationship or experience changed their direction, and what they would tell their younger selves.</p>
+<p><strong>Visual treatment:</strong> Portraits paired with compact illustrated career trajectories, including detours and turning points rather than straight ladders.</p>
+<p><strong>Editorial purpose:</strong> Make the design half of Career Strategy and Design tangible and demonstrate why choosing a major need not mean choosing a single lifelong destination.</p>
+<h3 id="one-city-a-thousand-classrooms">One City, a Thousand Classrooms</h3>
+<p><em>What happens when Boston becomes an extension of the university classroom?</em></p>
+<p><strong>Story:</strong> Follow students through distinctive work-based learning experiences across Boston, potentially in government, laboratory research, financial services, community organizations and creative production. Show what each student is learning, contributing and discovering.</p>
+<p><strong>Reporting leads:</strong> Students, workplace supervisors, faculty research mentors and community partners. Seek a mix of traditional internships and other substantive applied experiences.</p>
+<p><strong>Visual treatment:</strong> Environmental photography, a geographic map and short first-person accounts of a day at work.</p>
+<p><strong>Editorial purpose:</strong> Demonstrate Suffolk's distinctive location and the breadth of meaningful work-based learning.</p>
+<h3 id="opportunity-should-not-be-optional">Opportunity Should Not Be Optional</h3>
+<p><em>Making professional experience accessible to every Suffolk student.</em></p>
+<p><strong>Story:</strong> Explore how access to networks, professional knowledge, time and financial resources can shape students' opportunities. Report on what it takes to expand access for first-generation students, students with jobs and students who cannot afford unpaid internships. Consider how meaningful projects at existing workplaces and other pathways can broaden participation.</p>
+<p><strong>Reporting leads:</strong> Students who choose to share their experiences; access and equity professionals; faculty; internship funding recipients; alumni and donors.</p>
+<p><strong>Visual treatment:</strong> Student portraits and a restrained, verified data sidebar on access barriers and institutional responses.</p>
+<p><strong>Editorial purpose:</strong> Connect the new requirement to Suffolk's historical mission and make the case for the support necessary to fulfill it.</p>
+<h3 id="teaching-for-a-lifetime-not-a-job">Teaching for a Lifetime, Not a Job</h3>
+<p><em>How Suffolk faculty connect disciplinary knowledge to the world beyond the classroom.</em></p>
+<p><strong>Story:</strong> Faculty from different disciplines explain how their fields develop judgment, curiosity, problem-solving and the capacity to contribute professionally and socially. Highlight actual assignments, research, projects or teaching practices that connect disciplinary learning with application.</p>
+<p><strong>Reporting leads:</strong> Faculty from both colleges, potentially philosophy, history, biology, graphic design and finance, along with students who can describe their learning.</p>
+<p><strong>Visual treatment:</strong> Classroom and project photography, faculty portraits and short examples of learning in action.</p>
+<p><strong>Editorial purpose:</strong> Demonstrate that career preparation strengthens rather than displaces the intellectual purposes of undergraduate education. Give faculty substantive ownership of the story.</p>
+<h2 id="4-alternate-or-additional-feature-stories">4. Alternate or additional feature stories</h2>
+<h3 id="the-experience-that-changed-everything">The Experience That Changed Everything</h3>
+<p><em>Alumni remember the moment their education became something more.</em></p>
+<p>A collection of short first-person accounts from alumni across five or six decades, recalling a formative internship, research experience, campus job, mentor or professional encounter. Pair contemporary portraits with archival materials where available. The package establishes continuity between Suffolk's history and its new commitment to make transformative experiences available to every student.</p>
+<h3 id="what-employers-wish-every-graduate-knew">What Employers Wish Every Graduate Knew</h3>
+<p><em>A conversation with the people hiring the next generation.</em></p>
+<p>A roundtable or edited interview with employers from several sectors, preferably including Suffolk alumni. Ask what distinguishes exceptional early-career employees, what students misunderstand about entering a profession, how AI is changing entry-level work and what employers wish they had learned before their first jobs. Emphasize specific observations rather than generic lists of career skills.</p>
+<h3 id="the-first-job-is-just-the-beginning">The First Job Is Just the Beginning</h3>
+<p><em>Preparing for professional life in an age of artificial intelligence and constant change.</em></p>
+<p>A forward-looking feature bringing together faculty, employers, alumni in emerging industries and career educators. Explore how universities prepare students for work that neither students nor educators can fully predict. Suffolk's AI co-major could provide a complementary institutional example. The central idea is that career self-management remains valuable as technologies and occupations change.</p>
+<h2 id="5-existing-magazine-departments">5. Existing magazine departments</h2>
+<p>These are proposed treatments for recurring magazine formats, subject to the editorial team's current plans.</p>
+<h3 id="presidents-letter-a-new-promise">President's Letter: A New Promise</h3>
+<p>Connect the new curriculum to Suffolk Forward, institutional history and the university's responsibility to future generations. Frame the initiative as a university-wide educational commitment.</p>
+<h3 id="mission-driven-opening-doors">Mission Driven: Opening Doors</h3>
+<p>Profile an alumnus whose experience of opportunity or social mobility inspired them to mentor, hire or otherwise create opportunities for others. Center the person's story and motivation, not an institutional program description.</p>
+<h3 id="why-we-give-the-internship-that-almost-didnt-happen">Why We Give: The Internship That Almost Didn't Happen</h3>
+<p>Pair a donor supporting experiential learning with a student whose financial circumstances might otherwise have prevented participation. Show concretely what philanthropic support makes possible. Confirm actual funding arrangements and obtain participant consent.</p>
+<h3 id="10-under-10-ten-graduates-ten-different-paths">10 Under 10: Ten Graduates, Ten Different Paths</h3>
+<p>Recent alumni across disciplines reflect on one decision, experience or relationship that helped launch their careers. Short profiles, portraits and distinctive advice could preserve the familiar format while connecting to the issue's theme.</p>
+<h3 id="suffolk-snapshot-learning-by-doing-then-and-now">Suffolk Snapshot: Learning by Doing, Then and Now</h3>
+<p>Pair an archival photograph of students gaining professional experience with a contemporary counterpart. Use the university archives to establish that experiential education has deep roots at Suffolk.</p>
+<h3 id="noteworthy-experience-in-action">Noteworthy: Experience in Action</h3>
+<p>Short campus news items featuring research, internships, employer partnerships, faculty innovations, entrepreneurship and other experiential achievements. Preserve room for news unrelated to the theme.</p>
+<h3 id="alumni-engagement-the-next-generation-needs-you">Alumni engagement: The Next Generation Needs You</h3>
+<p>Offer practical ways alumni can participate: informational interviews, mentoring, hosting interns, sponsoring applied projects or introducing Suffolk to employers. Include a clear, maintained contact or landing page if available.</p>
+</div>
+<h2 id="6-short-form-and-visual-editorial-elements">6. Short-form and visual editorial elements</h2>
+<p>These could appear as sidebars, one-page features, interstitials or digital companions.</p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>My First Job</strong></td>
+<td>Alumni, faculty and university leaders share their first jobs and what they learned. Humor and nostalgia welcome.</td>
+</tr>
+<tr>
+<td><strong>What Can You Do With That Degree?</strong></td>
+<td>Three majors, each paired with five verified alumni career destinations, illustrating the range of possibilities.</td>
+</tr>
+<tr>
+<td><strong>The Anatomy of an Internship</strong></td>
+<td>A visual timeline from application to completion, showing changes in skills, confidence and professional relationships.</td>
+</tr>
+<tr>
+<td><strong>The Suffolk Connection</strong></td>
+<td>Trace a real chain of alumni mentoring, hiring and opening doors across generations.</td>
+</tr>
+<tr>
+<td><strong>The Advice I Wish I'd Received</strong></td>
+<td>Brief reflections and portraits from graduates at different career stages.</td>
+</tr>
+<tr>
+<td><strong>A Career in Numbers</strong></td>
+<td>An infographic using verified outcomes, engagement, alumni reach and approved curricular requirements, with clear cohort definitions.</td>
+</tr>
+<tr>
+<td><strong>A Letter to My Freshman Self</strong></td>
+<td>Seniors or recent alumni write short, personal letters about what they wish they had known.</td>
+</tr>
+<tr>
+<td><strong>The Other Kinds of Work-Based Learning</strong></td>
+<td>Photographic examples of research, clinical work, campus employment, entrepreneurship and community consulting alongside internships. Distinguish illustrative experiences from approved requirement pathways.</td>
+</tr>
+<tr>
+<td><strong>Four Stages, One Education</strong></td>
+<td>An accessible visual explanation of exploration and planning, preparation and pursuit, work-based learning, and launch and transition. Confirm final terminology before publication.</td>
+</tr>
+</tbody>
+</table>
+<div class="playbook">
+<h2 id="7-reporting-and-production-playbook">7. Reporting and production playbook</h2>
+<h3 id="potential-story-sources" >Potential story sources</h3>
+<ul>
+<li>Career Center staff and institutional research: outcomes, student engagement, alumni trajectories and potential interview subjects.</li>
+<li>Faculty and academic leadership: curricular context, disciplinary perspectives, research and applied projects.</li>
+<li>Advancement and Alumni Relations: donor stories, multigenerational alumni connections and potential mentors or employer partners.</li>
+<li>Student-facing offices: a varied and representative pool of current students who may wish to participate.</li>
+<li>University archives: historical photographs and examples of applied education.</li>
+<li>Employers and community partners: authentic workplace experiences, supervision and hiring perspectives.</li>
+</ul>
+<h3 id="early-editorial-decisions">Early editorial decisions</h3>
+<ol>
+<li>Select the issue and determine the scope of the thematic package.</li>
+<li>Agree on a working cover concept and choose three to five anchor features.</li>
+<li>Identify which existing departments can naturally contribute to the theme.</li>
+<li>Assemble a preliminary roster of interview subjects, with alternatives and a range of majors, industries and generations.</li>
+<li>Identify photography opportunities, permissions, seasonal constraints and archival needs early.</li>
+<li>Verify curricular facts, outcomes, funding details and implementation dates before copy is finalized.</li>
+<li>Decide whether selected interviews will also yield video, web or admissions content.</li>
+<li>Establish the alumni participation mechanism before publishing any invitation to engage.</li>
+</ol>
+<h3 id="editorial-guardrails">Editorial guardrails</h3>
+<ul>
+<li>Make this a university story, not a Career Center special edition.</li>
+<li>Lead with people, experiences and questions. Let institutional policy provide context rather than dominate the narrative.</li>
+<li>Preserve the distinction between existing experiential opportunities and the newly approved universal requirement.</li>
+<li>Do not imply that every implementation detail is settled or that the new curriculum is already operating.</li>
+<li>Represent a range of meaningful professional lives, not only high-profile executives or unusually successful graduates.</li>
+<li>Show work-based learning beyond conventional internships, without promising that every example satisfies the new requirement.</li>
+<li>Avoid framing educational value solely in terms of salary or first-job placement.</li>
+<li>Verify statistics and definitions, obtain consent for sensitive personal stories and confirm all names, positions and quotations.</li>
+</ul>
+</div>
+<h2 id="8-institutional-value-beyond-the-magazine">8. Institutional value beyond the magazine</h2>
+<p>The package can serve the implementation itself, while remaining editorially credible.</p>
+<table>
+<thead>
+<tr>
+<th>Institutional audience</th>
+<th>Potential value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admissions and Marketing</td>
+<td>Reusable, human-centered stories that differentiate a Suffolk education for prospective students and families.</td>
+</tr>
+<tr>
+<td>Advancement and Alumni</td>
+<td>A clear philanthropic opportunity around equitable access to work-based learning and concrete invitations to alumni.</td>
+</tr>
+<tr>
+<td>Work-Based Learning and Partnerships</td>
+<td>New employer relationships, project sponsors and experiential learning opportunities.</td>
+</tr>
+<tr>
+<td>Curriculum and Instruction</td>
+<td>Faculty voices and examples that establish academic ownership of the initiative.</td>
+</tr>
+<tr>
+<td>Career Center Service Delivery</td>
+<td>A visible explanation of the evolving role of career education throughout undergraduate life.</td>
+</tr>
+<tr>
+<td>University leadership and trustees</td>
+<td>A tangible account of Suffolk Forward moving from strategic aspiration into implementation.</td>
+</tr>
+</tbody>
+</table>
+<p>Selected stories could also be repurposed for admissions communications, open houses, advancement proposals, employer outreach, social channels and the institutional website. Public Affairs would determine appropriate reuse and production arrangements.</p>
+<h2 id="9-publication-timing">9. Publication timing</h2>
+<p><strong>Spring 2027: Announcement and vision.</strong> Capitalizes on recent curricular approval and near-term admissions needs. Production deadlines and still-developing implementation details may constrain the scope.</p>
+<p><strong>Fall 2027: Institutional transformation.</strong> Allows more time for reporting, photography, philanthropy and partnership planning, while requiring interim communications elsewhere.</p>
+<p>A third option is a substantial spring announcement followed by a fuller thematic package in a later edition. The internal magazine production calendar and final curricular rollout schedule have not been confirmed.</p>
+
+</body>
+</html>
